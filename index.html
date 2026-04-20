@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0F6E56">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Toky">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Toky — Tutora digital</title>
+<style>
+:root {
+  --gd: #085041; --gm: #0F6E56; --g: #1D9E75; --gl: #5DCAA5;
+  --gp: #E1F5EE; --gx: #F0FBF7;
+  --am: #EF9F27; --ad: #854F0B; --ap: #FAEEDA;
+  --co: #D85A30; --cp: #FAECE7;
+  --t1: #1a2e28; --t2: #4a6b5f; --t3: #8aada3;
+  --bg: #F0FBF7; --card: #fff; --bdr: rgba(29,158,117,0.15);
+  --rsm: 10px; --rmd: 16px; --rlg: 24px; --rxl: 32px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;width:100%;font-family:'Nunito',sans-serif;background:var(--bg);color:var(--t1);overflow:hidden}
+#app{display:flex;flex-direction:column;height:100vh;max-width:430px;margin:0 auto;position:relative;overflow:hidden}
+.ss{height:env(safe-area-inset-top,12px);background:var(--gm);flex-shrink:0}
+.screen{display:none;flex-direction:column;flex:1;overflow:hidden}
+.screen.active{display:flex}
+
+/* SPLASH */
+#sc-splash{background:linear-gradient(160deg,var(--gm) 0%,var(--gd) 100%);align-items:center;justify-content:center;padding:40px 28px;text-align:center;gap:0}
+.spl-logo{width:96px;height:96px;border-radius:30px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:28px}
+.spl-logo svg{width:56px;height:56px}
+.spl-title{font-size:42px;font-weight:800;color:#fff;letter-spacing:-1.5px;margin-bottom:10px}
+.spl-sub{font-size:16px;color:rgba(255,255,255,0.75);line-height:1.55;margin-bottom:52px;max-width:270px}
+.spl-dots{display:flex;gap:8px;margin-bottom:44px}
+.spl-dot{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,0.3);transition:all .3s}
+.spl-dot.on{width:24px;background:#fff}
+.btn-spl{width:100%;max-width:290px;padding:17px;border-radius:var(--rxl);background:#fff;color:var(--gd);font-family:'Nunito',sans-serif;font-size:17px;font-weight:800;border:none;cursor:pointer;transition:transform .15s}
+.btn-spl:active{transform:scale(0.97)}
+
+/* HOME */
+#sc-home{background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.h-hdr{background:var(--gm);padding:20px 20px 32px;flex-shrink:0}
+.h-hdr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.greeting{font-size:13px;color:rgba(255,255,255,0.7)}
+.username{font-size:21px;font-weight:800;color:#fff}
+.offline{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);border-radius:20px;padding:5px 11px;font-size:11px;color:rgba(255,255,255,0.85)}
+.o-dot{width:6px;height:6px;border-radius:50%;background:var(--gl)}
+.pc{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);border-radius:var(--rmd);padding:14px 16px}
+.pc-lbl{font-size:12px;color:rgba(255,255,255,0.7);margin-bottom:8px}
+.pb{height:6px;background:rgba(255,255,255,0.2);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.pbf{height:100%;background:#fff;border-radius:3px;transition:width .6s ease}
+.pc-stats{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.8)}
+.pc-stats strong{color:#fff;font-weight:700}
+.h-body{padding:20px}
+.sec-lbl{font-size:11px;font-weight:800;color:var(--t3);letter-spacing:.9px;text-transform:uppercase;margin-bottom:14px;margin-top:4px}
+.mc{background:var(--card);border-radius:var(--rmd);border:1px solid var(--bdr);padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform .15s}
+.mc:active{transform:scale(0.98)}
+.mc.locked{opacity:.5;pointer-events:none}
+.mi{width:54px;height:54px;border-radius:var(--rsm);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:24px}
+.mi.g{background:var(--gp)} .mi.a{background:var(--ap)} .mi.c{background:var(--cp)}
+.mn{font-size:15px;font-weight:700;color:var(--t1);margin-bottom:3px}
+.md{font-size:12px;color:var(--t2);line-height:1.4;flex:1;min-width:0}
+.mb{font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;flex-shrink:0}
+.bd{background:var(--gp);color:var(--gm)} .bn{background:var(--g);color:#fff} .bl{background:#f0f0ee;color:#aaa}
+.streak{background:var(--ap);border:1px solid rgba(239,159,39,.2);border-radius:var(--rmd);padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.st-icon{font-size:28px}
+.st-t{font-size:14px;font-weight:700;color:#633806}
+.st-s{font-size:12px;color:var(--ad)}
+
+/* LESSON */
+#sc-lesson{background:var(--bg)}
+.l-hdr{background:var(--card);padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--bdr);flex-shrink:0}
+.btn-back{width:36px;height:36px;border-radius:50%;background:var(--gx);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gd);font-size:20px;font-weight:700;flex-shrink:0}
+.lhd{flex:1;min-width:0}
+.lhd-lbl{font-size:11px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.lhd-ttl{font-size:15px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc2{width:36px;height:36px;position:relative;flex-shrink:0}
+.pc2 svg{transform:rotate(-90deg)}
+.pn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--g)}
+.l-body{flex:1;overflow-y:auto;padding:20px 20px 0;-webkit-overflow-scrolling:touch}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--gp);color:var(--gd);border-radius:20px;padding:5px 13px;font-size:12px;font-weight:700;margin-bottom:14px}
+.hd{font-size:22px;font-weight:800;color:var(--t1);line-height:1.25;margin-bottom:18px}
+.t-row{display:flex;gap:10px;margin-bottom:20px;align-items:flex-start}
+.t-av{width:40px;height:40px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0}
+.t-bbl{flex:1;background:#fff;border:1px solid var(--bdr);border-radius:4px var(--rmd) var(--rmd) var(--rmd);padding:12px 14px;font-size:14px;line-height:1.65;color:var(--t2)}
+.t-name{font-size:11px;font-weight:700;color:var(--g);margin-bottom:4px}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.it{background:#fff;border:1px solid var(--bdr);border-radius:var(--rmd);padding:14px}
+.it-ico{font-size:20px;margin-bottom:8px}
+.it-ttl{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:4px;line-height:1.3}
+.it-sub{font-size:11px;color:var(--t2);line-height:1.4}
+.hl{background:var(--gp);border-radius:var(--rmd);border-left:4px solid var(--g);padding:14px 16px;margin-bottom:20px;font-size:14px;color:var(--gd);line-height:1.6}
+.sl{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.si{background:#fff;border:1px solid var(--bdr);border-radius:var(--rmd);padding:12px 14px;display:flex;align-items:flex-start;gap:12px}
+.sn{width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.st{font-size:13px;color:var(--t2);line-height:1.5;padding-top:2px}
+.st strong{color:var(--t1);font-weight:700}
+.qcard{background:#fff;border:1px solid var(--bdr);border-radius:var(--rmd);padding:16px;margin-bottom:16px}
+.qtag{font-size:10px;font-weight:800;color:var(--am);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.qq{font-size:15px;font-weight:700;color:var(--t1);line-height:1.4;margin-bottom:14px}
+.qopts{display:flex;flex-direction:column;gap:9px}
+.qo{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border-radius:var(--rsm);border:1.5px solid var(--bdr);cursor:pointer;font-size:14px;color:var(--t1);line-height:1.35;background:var(--bg);transition:all .15s;-webkit-user-select:none;user-select:none}
+.qo:active{transform:scale(0.98)}
+.qo.sel{border-color:var(--g);background:var(--gp)}
+.qo.ok {border-color:var(--g);background:var(--gp)}
+.qo.ko {border-color:var(--co);background:var(--cp)}
+.qod{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--bdr);background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;color:var(--t3);transition:all .15s}
+.qo.sel .qod,.qo.ok .qod{background:var(--g);border-color:var(--g);color:#fff}
+.qo.ko .qod{background:var(--co);border-color:var(--co);color:#fff}
+.qfb{margin-top:12px;padding:11px 14px;border-radius:var(--rsm);font-size:13px;line-height:1.5;display:none}
+.qfb.show{display:block}
+.qfb.fok{background:var(--gp);color:var(--gd);border-left:3px solid var(--g)}
+.qfb.fko{background:var(--cp);color:#712B13;border-left:3px solid var(--co)}
+.l-ftr{padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bdr);flex-shrink:0}
+.l-ftr-row{display:flex;align-items:center;gap:10px}
+.btnl{padding:13px 22px;border-radius:var(--rxl);font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;border:none;cursor:pointer;transition:transform .15s}
+.btnl:active{transform:scale(0.97)}
+.btnl.sec{background:var(--gp);color:var(--gd)}
+.btnl.pri{background:var(--g);color:#fff;flex:1}
+.btnl:disabled{opacity:.4;pointer-events:none}
+.dots{display:flex;gap:5px;align-items:center;flex-shrink:0}
+.dot{width:6px;height:6px;border-radius:3px;background:var(--bdr);transition:all .25s}
+.dot.on{width:16px;background:var(--g)}
+
+/* DONE */
+#sc-done{align-items:center;justify-content:center;padding:36px 28px;text-align:center;gap:18px;background:var(--bg)}
+.done-c{width:100px;height:100px;border-radius:50%;background:var(--gp);border:3px solid var(--g);display:flex;align-items:center;justify-content:center;font-size:48px}
+.done-t{font-size:28px;font-weight:800;color:var(--t1)}
+.done-s{font-size:15px;color:var(--t2);line-height:1.6;max-width:280px}
+.done-sc{background:#fff;border:1px solid var(--bdr);border-radius:var(--rmd);padding:18px 28px;width:100%;display:flex;justify-content:space-around}
+.sci{text-align:center}
+.scn{font-size:28px;font-weight:800;color:var(--g);display:block}
+.scl{font-size:12px;color:var(--t3);margin-top:2px}
+.btn-done{width:100%;padding:16px;background:var(--g);color:#fff;border:none;border-radius:var(--rxl);font-family:'Nunito',sans-serif;font-size:17px;font-weight:800;cursor:pointer;transition:transform .15s}
+.btn-done:active{transform:scale(0.98)}
+
+/* INSTALL */
+#inst-banner{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--gd);color:#fff;padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));flex-direction:column;gap:10px;z-index:200}
+#inst-banner.show{display:flex}
+.inst-txt{font-size:14px;font-weight:600;line-height:1.4}
+.inst-row{display:flex;gap:10px}
+.inst-btn{flex:1;padding:12px;border-radius:var(--rxl);font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;border:none;cursor:pointer}
+.inst-btn.p{background:#fff;color:var(--gd)} .inst-btn.s{background:rgba(255,255,255,.15);color:#fff}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:2px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="ss"></div>
+
+  <!-- SPLASH -->
+  <div id="sc-splash" class="screen active">
+    <div class="spl-logo">
+      <svg viewBox="0 0 56 56" fill="none">
+        <circle cx="28" cy="20" r="11" fill="white" opacity=".9"/>
+        <circle cx="28" cy="20" r="5" fill="rgba(255,255,255,.35)"/>
+        <path d="M10 46 Q28 32 46 46" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".75"/>
+      </svg>
+    </div>
+    <div class="spl-title">Toky</div>
+    <div class="spl-sub">Tu tutora de salud y bienestar. Aprende a tu ritmo, sin necesidad de internet.</div>
+    <div class="spl-dots">
+      <div class="spl-dot on"></div>
+      <div class="spl-dot"></div>
+      <div class="spl-dot"></div>
+    </div>
+    <button class="btn-spl" onclick="goHome()">Empezar →</button>
+  </div>
+
+  <!-- HOME -->
+  <div id="sc-home" class="screen">
+    <div class="h-hdr">
+      <div class="h-hdr-top">
+        <div>
+          <div class="greeting" id="greeting">¡Bienvenida!</div>
+          <div class="username">Hola de nuevo</div>
+        </div>
+        <div class="offline"><div class="o-dot"></div>Sin conexión</div>
+      </div>
+      <div class="pc">
+        <div class="pc-lbl">Tu progreso en este módulo</div>
+        <div class="pb"><div class="pbf" id="hprog" style="width:33%"></div></div>
+        <div class="pc-stats">
+          <span><strong>1</strong> lección completada</span>
+          <span>de <strong>3</strong></span>
+        </div>
+      </div>
+    </div>
+    <div class="h-body">
+      <div class="streak">
+        <div class="st-icon">⭐</div>
+        <div><div class="st-t">3 días seguidos</div><div class="st-s">¡Sigue así, lo estás haciendo genial!</div></div>
+      </div>
+      <div class="sec-lbl">Módulo SRH — Salud reproductiva</div>
+      <div class="mc" onclick="startLesson(0)">
+        <div class="mi g">🌸</div>
+        <div style="flex:1;min-width:0"><div class="mn">Tu cuerpo cambia</div><div class="md">Pubertad y cambios corporales normales</div></div>
+        <div class="mb bd">✓ Hecho</div>
+      </div>
+      <div class="mc" onclick="startLesson(1)">
+        <div class="mi g">💧</div>
+        <div style="flex:1;min-width:0"><div class="mn">Higiene y salud</div><div class="md">Cómo cuidarte durante la menstruación</div></div>
+        <div class="mb bn">Ahora</div>
+      </div>
+      <div class="mc locked">
+        <div class="mi a">⚖️</div>
+        <div style="flex:1;min-width:0"><div class="mn">Tus derechos</div><div class="md">Derechos reproductivos y cómo ejercerlos</div></div>
+        <div class="mb bl">🔒 Próxima</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON -->
+  <div id="sc-lesson" class="screen">
+    <div class="l-hdr">
+      <button class="btn-back" onclick="goHome()">‹</button>
+      <div class="lhd">
+        <div class="lhd-lbl" id="lh-lbl">SRH · Lección 2</div>
+        <div class="lhd-ttl" id="lh-ttl">Higiene y salud</div>
+      </div>
+      <div class="pc2">
+        <svg width="36" height="36" viewBox="0 0 36 36">
+          <circle cx="18" cy="18" r="14" fill="none" stroke="#e0f5ee" stroke-width="3"/>
+          <circle cx="18" cy="18" r="14" fill="none" stroke="#1D9E75" stroke-width="3"
+            stroke-dasharray="88" id="parc" stroke-dashoffset="59" stroke-linecap="round"/>
+        </svg>
+        <div class="pn" id="pnum">1/3</div>
+      </div>
+    </div>
+    <div class="l-body" id="lbody"></div>
+    <div class="l-ftr">
+      <div class="l-ftr-row">
+        <button class="btnl sec" id="bprev" onclick="prevSlide()">‹ Atrás</button>
+        <div class="dots" id="sdots"></div>
+        <button class="btnl pri" id="bnext" onclick="nextSlide()">Siguiente ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DONE -->
+  <div id="sc-done" class="screen">
+    <div class="done-c">⭐</div>
+    <div class="done-t">¡Lección completada!</div>
+    <div class="done-s">Cada cosa que aprendes sobre tu cuerpo y tus derechos te hace más fuerte.</div>
+    <div class="done-sc">
+      <div class="sci"><span class="scn" id="sc-ok">—</span><div class="scl">Respuestas correctas</div></div>
+      <div class="sci"><span class="scn" id="sc-sl">3</span><div class="scl">Pasos completados</div></div>
+    </div>
+    <button class="btn-done" onclick="goHome()">Volver al inicio</button>
+  </div>
+</div>
+
+<div id="inst-banner">
+  <div class="inst-txt">📲 Instala Toky en tu dispositivo para usarla siempre, sin internet</div>
+  <div class="inst-row">
+    <button class="inst-btn p" id="binst">Instalar</button>
+    <button class="inst-btn s" onclick="dimiss()">Ahora no</button>
+  </div>
+</div>
+
+<script>
+const L=[
+  {lbl:"SRH · Lección 1",ttl:"Tu cuerpo cambia",slides:[
+    {chip:"🌸 Pubertad",hd:"Tu cuerpo cambia — y eso es normal",
+     tutor:"¡Hola! Soy Toky, tu tutora. Hoy hablamos de los cambios que ocurren en tu cuerpo durante la pubertad. Son completamente normales, y conocerlos te ayuda a cuidarte mejor.",
+     tiles:[{i:"🌺",t:"Primera menstruación",s:"Ocurre entre los 9 y los 16 años"},{i:"💫",t:"Cambios hormonales",s:"Afectan el humor, la piel y el crecimiento"},{i:"📏",t:"Crecimiento rápido",s:"Normal durante 2 o 3 años"},{i:"💪",t:"Nueva energía",s:"Tu cuerpo se prepara para la vida adulta"}]},
+    {chip:"🌸 Pubertad",hd:"Señales que pueden aparecer",
+     tutor:"Cada chica es diferente. Estos cambios pueden llegar antes o después que a tus amigas, y eso está bien. Lo importante es que no estás sola.",
+     steps:[{n:1,t:"<strong>Vello corporal</strong> en las axilas y el pubis — completamente normal."},{n:2,t:"<strong>Desarrollo del pecho</strong> — puede ser irregular al principio."},{n:3,t:"<strong>Flujo vaginal</strong> blanquecino — es una limpieza natural del cuerpo."},{n:4,t:"<strong>Cambios de humor</strong> — las hormonas afectan cómo te sientes."}]},
+    {chip:"🌸 Pubertad",hd:"¿Cuándo suele comenzar la menstruación?",isQ:true,
+     q:"La mayoría de las chicas tienen su primera menstruación entre los…",
+     opts:["6 y 10 años","9 y 16 años","14 y 18 años","16 y 20 años"],cor:1,
+     ok:"¡Correcto! Lo normal es entre los 9 y los 16 años, aunque cada persona es diferente. Si algo te preocupa, habla con una persona adulta de confianza.",
+     ko:"No exactamente. Lo habitual es entre los 9 y los 16 años. Cada cuerpo tiene su ritmo y eso es completamente normal."}
+  ]},
+  {lbl:"SRH · Lección 2",ttl:"Higiene y salud",slides:[
+    {chip:"💧 Higiene",hd:"Cuidarte durante la menstruación",
+     tutor:"Durante la menstruación, una buena higiene protege tu salud. No necesitas productos caros — lo importante es la limpieza y el cambio frecuente.",
+     tiles:[{i:"🧺",t:"Compresas reutilizables",s:"Lavar con agua y jabón, secar al sol"},{i:"👗",t:"Tela limpia",s:"Cambia cada 4 a 6 horas"},{i:"☀️",t:"Secar al sol",s:"El sol elimina bacterias"},{i:"🚿",t:"Lavarse cada día",s:"Con agua y jabón, eso es suficiente"}]},
+    {chip:"💧 Higiene",hd:"Paso a paso: cómo lavarte",
+     tutor:"No necesitas productos especiales. Con agua limpia y jabón suave tienes todo lo necesario. Evita perfumes o jabones con químicos fuertes en la zona íntima.",
+     steps:[{n:1,t:"<strong>Lávate las manos</strong> antes y después de cambiarte."},{n:2,t:"<strong>Usa agua limpia</strong> para lavar la zona íntima, de adelante hacia atrás."},{n:3,t:"<strong>Sécate bien</strong> con una tela limpia o al aire."},{n:4,t:"<strong>Cambia</strong> la compresa o tela cada 4 a 6 horas, o antes si es necesario."}]},
+    {chip:"💧 Higiene",hd:"¿Cada cuántas horas hay que cambiarse?",isQ:true,
+     q:"Para evitar infecciones, debes cambiar tu compresa o tela cada…",
+     opts:["1 o 2 horas siempre","4 a 6 horas (o antes si es necesario)","Solo cuando notes que está muy llena","Una vez al día es suficiente"],cor:1,
+     ok:"¡Exacto! Cada 4 a 6 horas, o antes si lo notas necesario. Cambiar con regularidad previene infecciones y te mantiene cómoda.",
+     ko:"Lo recomendable es cada 4 a 6 horas. Esperar demasiado puede causar irritación o infecciones."}
+  ]},
+  {lbl:"SRH · Lección 3",ttl:"Tus derechos",slides:[
+    {chip:"⚖️ Derechos",hd:"Tienes derechos sobre tu cuerpo",
+     tutor:"Tener información sobre tu salud reproductiva es un derecho, no un privilegio. Conocer tus derechos te ayuda a protegerte y a pedir ayuda cuando la necesites.",
+     hl:"Toda persona tiene derecho a recibir información clara sobre su salud, a dar su consentimiento antes de cualquier examen médico, y a ser tratada con respeto.",
+     tiles:[{i:"📋",t:"Derecho a la información",s:"Puedes preguntar y debes recibir respuestas claras"},{i:"🤝",t:"Derecho al consentimiento",s:"Nadie puede examinarte sin tu permiso"},{i:"🛡️",t:"Derecho a la intimidad",s:"Tu información médica es confidencial"},{i:"🆘",t:"Derecho a pedir ayuda",s:"Siempre puedes hablar con alguien de confianza"}]},
+    {chip:"⚖️ Derechos",hd:"Si alguien te hace sentir incómoda",
+     tutor:"A veces los adultos pueden actuar de forma incorrecta. Esto nunca es tu culpa. Tienes derecho a decir que no y a buscar ayuda.",
+     steps:[{n:1,t:"<strong>Di que no</strong> con claridad si algo te hace sentir incómoda."},{n:2,t:"<strong>Aléjate</strong> de la situación si puedes hacerlo con seguridad."},{n:3,t:"<strong>Cuéntaselo</strong> a una persona adulta de confianza: una familiar, una maestra, alguien del centro de salud."},{n:4,t:"<strong>Recuerda:</strong> lo que ocurre nunca es culpa tuya."}]},
+    {chip:"⚖️ Derechos",hd:"¿Cuál de estas afirmaciones es correcta?",isQ:true,
+     q:"Sobre tus derechos en materia de salud, ¿cuál es verdadera?",
+     opts:["No puedes negarte a un examen médico si un adulto lo pide","Tienes derecho a que te expliquen lo que te van a hacer antes de hacerlo","Solo tus padres pueden decidir sobre tu cuerpo","Los derechos reproductivos son solo para personas mayores de 18 años"],cor:1,
+     ok:"¡Correcto! Tienes derecho a recibir información clara y a dar tu consentimiento antes de cualquier procedimiento médico, sin importar tu edad.",
+     ko:"Recuerda: tienes derecho a que te expliquen cualquier procedimiento médico antes de que ocurra, y a dar tu consentimiento."}
+  ]}
+];
+
+let cl=1,cs=0,ans=false,sel=null,ok=0,dp=null;
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function goHome(){show('sc-home')}
+function startLesson(i){cl=i;cs=0;ans=false;sel=null;ok=0;show('sc-lesson');render()}
+
+function render(){
+  const ls=L[cl],ss=ls.slides,s=ss[cs],tot=ss.length;
+  document.getElementById('lh-lbl').textContent=ls.lbl;
+  document.getElementById('lh-ttl').textContent=ls.ttl;
+  const p=(cs+1)/tot;
+  document.getElementById('parc').setAttribute('stroke-dashoffset',(88-88*p).toFixed(1));
+  document.getElementById('pnum').textContent=(cs+1)+'/'+tot;
+  document.getElementById('sdots').innerHTML=ss.map((_,i)=>`<div class="dot ${i===cs?'on':''}"></div>`).join('');
+  document.getElementById('bprev').disabled=cs===0;
+  const bn=document.getElementById('bnext');
+  if(s.isQ&&!ans){bn.textContent='Elige una respuesta';bn.disabled=true}
+  else if(cs===tot-1){bn.textContent='Finalizar ✓';bn.disabled=false}
+  else{bn.textContent='Siguiente ›';bn.disabled=false}
+  s.isQ?renderQ(s):renderI(s);
+}
+
+function renderI(s){
+  let h=`<div class="chip">${s.chip}</div><div class="hd">${s.hd}</div>
+  <div class="t-row"><div class="t-av">T</div><div class="t-bbl"><div class="t-name">Toky</div>${s.tutor}</div></div>`;
+  if(s.hl) h+=`<div class="hl">${s.hl}</div>`;
+  if(s.tiles) h+=`<div class="igrid">${s.tiles.map(t=>`<div class="it"><div class="it-ico">${t.i}</div><div class="it-ttl">${t.t}</div><div class="it-sub">${t.s}</div></div>`).join('')}</div>`;
+  if(s.steps) h+=`<div class="sl">${s.steps.map(st=>`<div class="si"><div class="sn">${st.n}</div><div class="st">${st.t}</div></div>`).join('')}</div>`;
+  h+=`<div style="height:16px"></div>`;
+  document.getElementById('lbody').innerHTML=h;
+}
+
+function renderQ(s){
+  const lt=['A','B','C','D'];
+  const opts=s.opts.map((o,i)=>{
+    let c='qo';
+    if(ans){if(i===s.cor)c+=' ok';else if(i===sel)c+=' ko';}
+    else if(i===sel)c+=' sel';
+    return`<div class="${c}" onclick="pick(${i})"><div class="qod">${lt[i]}</div><span>${o}</span></div>`;
+  }).join('');
+  document.getElementById('lbody').innerHTML=`
+    <div class="chip">${s.chip}</div><div class="hd">${s.hd}</div>
+    <div class="qcard"><div class="qtag">Pregunta</div><div class="qq">${s.q}</div>
+    <div class="qopts">${opts}</div>
+    <div class="qfb fok ${ans&&sel===s.cor?'show':''}">${s.ok}</div>
+    <div class="qfb fko ${ans&&sel!==s.cor?'show':''}">${s.ko}</div>
+    </div><div style="height:16px"></div>`;
+}
+
+function pick(i){
+  if(ans)return;
+  const s=L[cl].slides[cs];
+  sel=i;ans=true;if(i===s.cor)ok++;
+  render();
+}
+
+function nextSlide(){
+  const ss=L[cl].slides;
+  if(cs<ss.length-1){cs++;ans=false;sel=null;render();document.getElementById('lbody').scrollTop=0}
+  else{document.getElementById('sc-ok').textContent=ok;document.getElementById('sc-sl').textContent=ss.length;show('sc-done')}
+}
+function prevSlide(){if(cs>0){cs--;ans=false;sel=null;render();document.getElementById('lbody').scrollTop=0}}
+
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('inst-banner').classList.add('show')});
+document.getElementById('binst').addEventListener('click',async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;dimiss()}});
+function dimiss(){document.getElementById('inst-banner').classList.remove('show')}
+
+const h=new Date().getHours();
+document.getElementById('greeting').textContent=h<12?'¡Buenos días!':h<19?'¡Buenas tardes!':'¡Buenas noches!';
+
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
